@@ -1,4 +1,4 @@
-/* Only publicly published event leads are rendered. Activity dates are China calendar dates. */
+/* Only approved factual event leads are rendered. Activity dates are China calendar dates. */
 (() => {
   function shanghaiDate(now = new Date()) {
     const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(now).map(p=>[p.type,p.value]));
@@ -12,11 +12,11 @@
       let active=0;
       for(const item of cards) {
         grid.appendChild(item);
-        item.hidden=item.dataset.activityDate < today;
+        item.hidden=(item.dataset.activityEnd || item.dataset.activityDate) < today;
         if(!item.hidden) active++;
       }
       grid.hidden=active===0; empty.hidden=active!==0;
-      count.textContent=active+' 条公开活动线索 · 依活动日期排列';
+      count.textContent=active+' 条活动线索 · 依活动日期排列';
     }
   }
   refresh();
